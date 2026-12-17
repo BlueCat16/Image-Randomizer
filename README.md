@@ -2,7 +2,7 @@
 
 Image Randomizer is a private, browser-based photo picker. Choose a group of images and let the app display one at random.
 
-**Live app:** https://bluecat16.github.io/BlueCat-s-Projects-/
+**Live app:** https://bluecat16.github.io/Image-Randomizer/
 
 ## What it does
 
@@ -16,7 +16,7 @@ Image Randomizer is a private, browser-based photo picker. Choose a group of ima
 
 ## How to use it
 
-1. Open the [Image Randomizer](https://bluecat16.github.io/BlueCat-s-Projects-/).
+1. Open the [Image Randomizer](https://bluecat16.github.io/Image-Randomizer/).
 2. Choose images or drop them into the upload area.
 3. Leave **No repeats until reset** enabled if you want each image to appear once per roll.
 4. Select **Roll a photo** to display a random image.
