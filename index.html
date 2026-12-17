@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Image Randomizer is a private, browser-only tool that displays a randomly selected photo from images you choose.">
   <title>Image Randomizer — Random photo picker</title>
   <style>
@@ -32,7 +34,7 @@
       </label>
       <div class="settings"><label class="check"><input id="noRepeats" type="checkbox" checked> No repeats until reset</label><div class="actions"><button id="reset" class="btn secondary" disabled>Reset roll</button><button id="roll" class="btn primary" disabled>↻ &nbsp;Roll a photo</button></div></div>
       <div class="status" aria-live="polite"><span id="message"><strong>No photos selected</strong></span><span id="count"></span></div>
-      <p class="hint">Nothing is saved. Closing or refreshing this page clears your selected photos.</p>
+      <p class="hint">Images are processed in your browser. This page does not upload or save them; leaving or refreshing clears them.</p>
     </main>
     <footer>Pick a photo at random. Keep your images on your device.</footer>
   </div>
@@ -50,8 +52,8 @@
   function notify(text){toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
   function closeViewer(){viewer.classList.remove('open');photo.removeAttribute('src');roll.focus();}
   function choose(){if(!files.length)return;const pool=noRepeats.checked?remaining:files;if(!pool.length){notify('You’ve seen every photo. Reset the roll to start again.');return;}const i=Math.floor(Math.random()*pool.length),file=pool[i];if(noRepeats.checked)remaining.splice(i,1);photo.src=urls[files.indexOf(file)];photo.alt=file.name||'Randomly selected photo';photoName.textContent=file.name||'Random photo';viewer.classList.add('open');update();document.querySelector('#close').focus();}
-  pick.addEventListener('change',e=>load(e.target.files));roll.addEventListener('click',choose);reset.addEventListener('click',()=>{remaining=[...files];update();notify('Roll reset. Every photo is back in the shuffle.');});noRepeats.addEventListener('change',update);document.querySelector('#close').addEventListener('click',closeViewer);photo.addEventListener('click',closeViewer);viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('open'))closeViewer();if((e.key==='Enter'||e.key===' ')&&document.activeElement===drop){e.preventDefault();pick.click();}});
-  for(const type of ['dragenter','dragover'])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('drag')});for(const type of ['dragleave','drop'])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('drag')});drop.addEventListener('drop',e=>load(e.dataTransfer.files));window.addEventListener('pagehide',revoke);
+  pick.addEventListener('change',e=>load(e.target.files));roll.addEventListener('click',choose);reset.addEventListener('click',()=>{remaining=[...files];update();notify('Roll reset. Every photo is back in the shuffle.');});noRepeats.addEventListener('change',update);document.querySelector('#close').addEventListener('click',closeViewer);photo.addEventListener('click',closeViewer);photo.addEventListener('error',()=>notify('This image format could not be displayed by your browser.'));viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('open'))closeViewer();if((e.key==='Enter'||e.key===' ')&&document.activeElement===drop){e.preventDefault();pick.click();}});
+  for(const type of ['dragenter','dragover'])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('drag')});for(const type of ['dragleave','drop'])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('drag')});drop.addEventListener('drop',e=>load(e.dataTransfer.files));window.addEventListener('pagehide',()=>{revoke();files=[];remaining=[];photoName.textContent='';viewer.classList.remove('open');update();});
   update();
 })();
 </script>
