@@ -16,7 +16,8 @@ Image Randomizer is a private, browser-based photo picker. Choose a group of ima
 
 ## Privacy and security
 
-Images are selected, displayed, and cleared in your browser. The app does not upload or store selected images and uses no analytics or external scripts. GitHub Pages serves the website; a cloud-backed file provider may access files you choose through it.
+- Images stay in your browser. The app does not upload or store them, and uses no analytics or external scripts.
+- GitHub Pages serves the website. A cloud-backed file provider may access files you select through it.
 
 ## Run locally
 
