@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
-  <meta name="description" content="A private, browser-only random photo picker. Choose images and let chance decide what you see next.">
-  <title>Shuffle — Random photo picker</title>
+  <meta name="description" content="Image Randomizer is a private, browser-only tool that displays a randomly selected photo from images you choose.">
+  <title>Image Randomizer — Random photo picker</title>
   <style>
     :root{color-scheme:dark;--bg:#101114;--panel:#191a20;--line:#30313a;--muted:#a3a4b0;--text:#f7f7fa;--accent:#c5f36b;--accent-ink:#18200b;--radius:24px}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#292c35 0,transparent 58%),var(--bg);color:var(--text);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
@@ -21,7 +21,7 @@
 </head>
 <body>
   <div class="wrap">
-    <header><div class="brand"><div class="mark" aria-hidden="true">↻</div>Shuffle</div><div class="privacy"><span aria-hidden="true">●</span> Private by design</div></header>
+    <header><div class="brand"><div class="mark" aria-hidden="true">↻</div>Image Randomizer</div><div class="privacy"><span aria-hidden="true">●</span> Private by design</div></header>
     <main>
       <p class="eyebrow">A little randomness</p>
       <h1>Let chance pick<br>the next photo.</h1>
@@ -34,7 +34,7 @@
       <div class="status" aria-live="polite"><span id="message"><strong>No photos selected</strong></span><span id="count"></span></div>
       <p class="hint">Nothing is saved. Closing or refreshing this page clears your selected photos.</p>
     </main>
-    <footer>Shuffle your memories, one surprise at a time.</footer>
+    <footer>Pick a photo at random. Keep your images on your device.</footer>
   </div>
   <section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Random photo viewer">
     <img id="photo" alt="Randomly selected photo"><div class="viewer-top"><div id="photoName" class="viewer-label"></div><button id="close" class="close" aria-label="Close photo viewer">✕ &nbsp;Close</button></div><div class="viewer-help">Tap photo to close · Esc to close</div>
