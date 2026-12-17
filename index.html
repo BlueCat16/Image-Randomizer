@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="A private, browser-only random photo picker. Choose images and let chance decide what you see next.">
+  <title>Shuffle — Random photo picker</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101114;--panel:#191a20;--line:#30313a;--muted:#a3a4b0;--text:#f7f7fa;--accent:#c5f36b;--accent-ink:#18200b;--radius:24px}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#292c35 0,transparent 58%),var(--bg);color:var(--text);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+    button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(100% - 32px,900px);margin:0 auto;flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:750;letter-spacing:-.03em}.mark{width:38px;height:38px;background:var(--accent);color:var(--accent-ink);border-radius:13px;display:grid;place-items:center;font-size:21px}.privacy{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:7px}.privacy span{color:var(--accent)}
+    main{background:linear-gradient(145deg,#1b1c23,#17181d);border:1px solid #292a32;border-radius:var(--radius);padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;margin:0 0 12px}h1{font-size:clamp(34px,7vw,56px);line-height:1.04;letter-spacing:-.055em;margin:0;max-width:650px} .intro{color:var(--muted);font-size:16px;max-width:560px;margin:16px 0 28px}
+    .drop{display:flex;align-items:center;gap:16px;border:1.5px dashed #555762;border-radius:18px;padding:20px;background:#ffffff04;transition:.18s ease;cursor:pointer}.drop:hover,.drop.drag{border-color:var(--accent);background:#c5f36b0d}.upload-icon{width:48px;height:48px;border-radius:15px;background:#292b31;display:grid;place-items:center;font-size:22px;flex:none}.drop strong{display:block;font-size:15px}.drop small{display:block;color:var(--muted);margin-top:2px}.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.browse{margin-left:auto;border:1px solid #484a53;border-radius:11px;padding:9px 13px;font-weight:650;font-size:13px;white-space:nowrap}
+    .settings{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:22px 0}.check{display:flex;align-items:center;gap:10px;color:#e4e4e9;font-size:14px;cursor:pointer}.check input{accent-color:var(--accent);width:17px;height:17px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;transition:transform .15s,opacity .15s}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn:disabled{opacity:.38;cursor:not-allowed}.primary{background:var(--accent);color:var(--accent-ink)}.secondary{background:#292a31;color:var(--text);border:1px solid #3b3c45}.status{border-top:1px solid #30313a;padding-top:18px;margin:22px 0 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px}.status strong{color:var(--text);font-weight:650}.hint{color:#858691;text-align:center;font-size:12px;margin:18px 0 0}footer{text-align:center;color:#777984;font-size:12px;margin-top:24px}
+    .viewer{position:fixed;inset:0;background:#08090bed;z-index:5;display:none;align-items:center;justify-content:center;padding:24px}.viewer.open{display:flex}.viewer img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}.viewer-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.viewer-top>*{pointer-events:auto}.viewer-label{color:#eee;background:#15161bbd;padding:8px 12px;border-radius:10px;font-size:13px;max-width:70vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.close{border:1px solid #ffffff35;border-radius:12px;background:#191a20e8;color:white;padding:10px 14px;font-weight:650}.viewer-help{position:absolute;bottom:18px;color:#aaa;background:#15161bbd;padding:7px 11px;border-radius:10px;font-size:12px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#292a31;color:white;padding:10px 16px;border-radius:12px;transition:.2s;pointer-events:none;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:560px){.wrap{width:min(100% - 22px,900px);padding:24px 0}.privacy{font-size:11px}main{border-radius:20px}.drop{gap:11px;padding:15px}.upload-icon{width:42px;height:42px}.browse{padding:8px 10px}.settings{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.status{font-size:12px}.hint{line-height:1.6}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><div class="brand"><div class="mark" aria-hidden="true">↻</div>Shuffle</div><div class="privacy"><span aria-hidden="true">●</span> Private by design</div></header>
+    <main>
+      <p class="eyebrow">A little randomness</p>
+      <h1>Let chance pick<br>the next photo.</h1>
+      <p class="intro">Choose a batch of images and shuffle through them one at a time. Your photos stay on this device and are never uploaded.</p>
+      <label class="drop" id="drop" for="pick" tabindex="0">
+        <span class="upload-icon" aria-hidden="true">＋</span><span><strong id="uploadTitle">Drop photos here</strong><small id="uploadHint">or browse your device · JPG, PNG, GIF, WebP</small></span><span class="browse">Choose photos</span>
+        <input id="pick" type="file" accept="image/*" multiple aria-label="Choose photos">
+      </label>
+      <div class="settings"><label class="check"><input id="noRepeats" type="checkbox" checked> No repeats until reset</label><div class="actions"><button id="reset" class="btn secondary" disabled>Reset roll</button><button id="roll" class="btn primary" disabled>↻ &nbsp;Roll a photo</button></div></div>
+      <div class="status" aria-live="polite"><span id="message"><strong>No photos selected</strong></span><span id="count"></span></div>
+      <p class="hint">Nothing is saved. Closing or refreshing this page clears your selected photos.</p>
+    </main>
+    <footer>Shuffle your memories, one surprise at a time.</footer>
+  </div>
+  <section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Random photo viewer">
+    <img id="photo" alt="Randomly selected photo"><div class="viewer-top"><div id="photoName" class="viewer-label"></div><button id="close" class="close" aria-label="Close photo viewer">✕ &nbsp;Close</button></div><div class="viewer-help">Tap photo to close · Esc to close</div>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+<script>
+(()=>{
+  const pick=document.querySelector('#pick'),drop=document.querySelector('#drop'),roll=document.querySelector('#roll'),reset=document.querySelector('#reset'),noRepeats=document.querySelector('#noRepeats'),viewer=document.querySelector('#viewer'),photo=document.querySelector('#photo'),photoName=document.querySelector('#photoName'),message=document.querySelector('#message'),count=document.querySelector('#count'),uploadTitle=document.querySelector('#uploadTitle'),uploadHint=document.querySelector('#uploadHint'),toast=document.querySelector('#toast');
+  let files=[],remaining=[],urls=[],toastTimer;
+  const revoke=()=>{urls.forEach(URL.revokeObjectURL);urls=[];photo.removeAttribute('src');};
+  const update=()=>{const left=noRepeats.checked?remaining.length:files.length;message.innerHTML=files.length?`<strong>${files.length} photo${files.length===1?'':'s'} ready</strong>`:'<strong>No photos selected</strong>';count.textContent=files.length?(noRepeats.checked?`${left} left in this roll`:'Repeats are on'):'';roll.disabled=!files.length||(noRepeats.checked&&!remaining.length);reset.disabled=!files.length;uploadTitle.textContent=files.length?`${files.length} photo${files.length===1?'':'s'} selected`:'Drop photos here';uploadHint.textContent=files.length?'Choose more photos to replace this batch':'or browse your device · JPG, PNG, GIF, WebP';};
+  const load=list=>{const chosen=[...list].filter(f=>f.type.startsWith('image/'));if(!chosen.length){notify('Choose image files to get started.');return;}revoke();files=chosen;remaining=[...files];urls=files.map(f=>URL.createObjectURL(f));pick.value='';update();};
+  function notify(text){toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
+  function closeViewer(){viewer.classList.remove('open');photo.removeAttribute('src');roll.focus();}
+  function choose(){if(!files.length)return;const pool=noRepeats.checked?remaining:files;if(!pool.length){notify('You’ve seen every photo. Reset the roll to start again.');return;}const i=Math.floor(Math.random()*pool.length),file=pool[i];if(noRepeats.checked)remaining.splice(i,1);photo.src=urls[files.indexOf(file)];photo.alt=file.name||'Randomly selected photo';photoName.textContent=file.name||'Random photo';viewer.classList.add('open');update();document.querySelector('#close').focus();}
+  pick.addEventListener('change',e=>load(e.target.files));roll.addEventListener('click',choose);reset.addEventListener('click',()=>{remaining=[...files];update();notify('Roll reset. Every photo is back in the shuffle.');});noRepeats.addEventListener('change',update);document.querySelector('#close').addEventListener('click',closeViewer);photo.addEventListener('click',closeViewer);viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('open'))closeViewer();if((e.key==='Enter'||e.key===' ')&&document.activeElement===drop){e.preventDefault();pick.click();}});
+  for(const type of ['dragenter','dragover'])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('drag')});for(const type of ['dragleave','drop'])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('drag')});drop.addEventListener('drop',e=>load(e.dataTransfer.files));window.addEventListener('pagehide',revoke);
+  update();
+})();
+</script>
+</body>
+</html>
