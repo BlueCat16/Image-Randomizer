@@ -14,14 +14,6 @@ Image Randomizer is a private, browser-based photo picker. Choose a group of ima
 - Work with a responsive layout on mobile and desktop. Press **Escape** to close the viewer on a keyboard.
 - Replace the active batch by selecting another group of images.
 
-## How to use it
-
-1. Open the [Image Randomizer](https://bluecat16.github.io/Image-Randomizer/).
-2. Choose images or drop them into the upload area.
-3. Leave **No repeats until reset** enabled if you want each image to appear once per roll.
-4. Select **Roll a photo** to display a random image.
-5. Tap or click the photo, or press **Escape**, to close the viewer. Select **Reset roll** to start over.
-
 ## Privacy and security
 
 - Image files are processed in the browser after you select them. The app has no upload endpoint, server-side image processing, analytics, or external script dependencies.
@@ -37,7 +29,3 @@ Open `index.html` in a modern browser. No build step, dependencies, or server-si
 ## GitHub Pages
 
 The site deploys from the `main` branch using `.github/workflows/pages.yml`. The repository's **Settings → Pages** publishing source is set to **GitHub Actions**. Each push to `main` triggers deployment.
-
-## Keeping this README up to date
-
-This README describes the features and privacy behavior currently shipped in the app. When future changes add, remove, or alter features, update the feature list and usage steps here. Changes that affect image handling, data storage, network access, permissions, or privacy safeguards must also be reflected in **Privacy and security** so users can see how the app works today. Update the GitHub Pages link and deployment instructions if the project URL or publishing setup changes. For the exact history of changes, see the repository's commit history.
